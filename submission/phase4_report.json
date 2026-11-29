@@ -18,5 +18,10 @@
       26,
       33
     ]
+  },
+  "after": {
+    "instance": "b842c0ba",
+    "history_status": 404,
+    "message_count": 0
   }
 }
