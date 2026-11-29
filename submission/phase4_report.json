@@ -18,5 +18,10 @@
       26,
       33
     ]
+  },
+  "after": {
+    "instance": "042ed18d",
+    "history_status": 404,
+    "message_count": 0
   }
 }
