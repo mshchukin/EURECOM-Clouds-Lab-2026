@@ -1,0 +1,22 @@
+{
+  "phase": "4",
+  "chat_url": "https://chat-z5sqcvnuxa-uc.a.run.app",
+  "ui_url": "https://storage.googleapis.com/project-0787b5e3-aee9-467e-a11-eurecomgpt/index.html",
+  "before": {
+    "session_id": "grade-97a798",
+    "chat_replies": 3,
+    "instance": "9d562cb3",
+    "store": "memory",
+    "history_status": 404,
+    "message_count": 0
+  },
+  "sample": {
+    "question": "love and death",
+    "reply": " be time widom'd repared it?\n\nMARIANA:\nI find-body, the kindling of heaven mette",
+    "retrieved": [
+      45,
+      26,
+      33
+    ]
+  }
+}
