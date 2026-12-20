@@ -105,15 +105,15 @@ def _apply(transaction, session_ref, msg_ref, role: str, text: str, now: str) ->
     #   4. transaction.update(session_ref, {"message_count": count + 1})
     #   5. return msg_ref.id
     # MY CODE START
-        # raise NotImplementedError("Phase 5: implement _apply()")
-        snap = session_ref.get(transaction=transaction)
-        count = (snap.get("message_count") if snap.exists else None) or 0
-        transaction.set(msg_ref, {"role": role, "text": text, "created_at": now})
-        if snap.exists:
-            transaction.update(session_ref, {"message_count": count + 1})
-        else:
-            transaction.set(session_ref, {"id": session_ref.id, "created_at": now, "message_count": count + 1})
-        return msg_ref.id
+    # raise NotImplementedError("Phase 5: implement _apply()")
+    snap = session_ref.get(transaction=transaction)
+    count = (snap.get("message_count") if snap.exists else None) or 0
+    transaction.set(msg_ref, {"role": role, "text": text, "created_at": now})
+    if snap.exists:
+        transaction.update(session_ref, {"message_count": count + 1})
+    else:
+        transaction.set(session_ref, {"id": session_ref.id, "created_at": now, "message_count": count + 1})
+    return msg_ref.id
     # MY CODE END
 
 
