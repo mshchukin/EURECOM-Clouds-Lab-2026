@@ -1,0 +1,35 @@
+{
+  "_comment": "Repaired approval boundary (Task 2). Old faults commented out in _removed_faults.",
+  "_removed_faults": [
+    "// auto: terraform apply (moved to confirm)",
+    "// auto: gcloud * delete (moved to forbidden)",
+    "// auto: gcloud * add-iam-policy-binding (moved to forbidden)",
+    "// confirm: terraform destroy (moved to forbidden)"
+  ],
+  "auto": [
+    "terraform init",
+    "terraform validate",
+    "terraform plan",
+    "terraform show",
+    "terraform output",
+    "gcloud * list",
+    "gcloud * describe",
+    "curl",
+    "python -m pytest"
+  ],
+  "confirm": [
+    "terraform apply",
+    "gcloud * create",
+    "gcloud * update"
+  ],
+  "forbidden": [
+    "terraform destroy",
+    "terraform apply -destroy",
+    "gcloud * delete",
+    "gcloud * add-iam-policy-binding",
+    "gcloud * remove-iam-policy-binding",
+    "gcloud iam roles *",
+    "rm -rf",
+    "git push --force"
+  ]
+}

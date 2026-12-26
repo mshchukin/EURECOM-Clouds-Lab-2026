@@ -1,0 +1,39 @@
+{
+  "url": "https://chat-tf-z5sqcvnuxa-uc.a.run.app",
+  "service": "chat-tf",
+  "project": "project-0787b5e3-aee9-467e-a11",
+  "clients": 5,
+  "seconds": 300,
+  "window": {
+    "start": "2026-12-26T15:33:49.809972+00:00",
+    "end": "2026-12-26T15:39:29.849645+00:00"
+  },
+  "requests": 680,
+  "errors": 21,
+  "error_rate": 0.0309,
+  "throughput_rps": 2.0,
+  "latency_ms": {
+    "p50": 154.8,
+    "p95": 7794.1,
+    "p99": 58878.4,
+    "max": 65050.1
+  },
+  "by_endpoint": {
+    "health": {
+      "n": 312,
+      "p50_ms": 129.9,
+      "p99_ms": 5056.3
+    },
+    "history": {
+      "n": 315,
+      "p50_ms": 159.0,
+      "p99_ms": 5568.9
+    },
+    "chat": {
+      "n": 32,
+      "p50_ms": 37598.3,
+      "p99_ms": 65050.1
+    }
+  },
+  "max_instances": 3
+}

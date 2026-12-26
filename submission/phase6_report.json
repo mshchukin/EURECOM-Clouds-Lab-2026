@@ -1,0 +1,81 @@
+{
+  "phase": "7",
+  "project": "project-0787b5e3-aee9-467e-a11",
+  "terraform": {
+    "resource_count": 23,
+    "resources_by_type": {
+      "google_bigquery_dataset": 2,
+      "google_bigquery_dataset_iam_member": 1,
+      "google_bigquery_job": 1,
+      "google_cloud_run_v2_service": 1,
+      "google_cloud_run_v2_service_iam_member": 1,
+      "google_logging_metric": 1,
+      "google_logging_project_sink": 1,
+      "google_monitoring_alert_policy": 1,
+      "google_monitoring_notification_channel": 1,
+      "google_project_iam_custom_role": 1,
+      "google_project_iam_member": 3,
+      "google_project_service": 7,
+      "google_service_account": 1,
+      "random_id": 1
+    },
+    "outputs": {
+      "alert_policy": "chat-tf: 5xx responses",
+      "bq_table": "project-0787b5e3-aee9-467e-a11.eurecomgpt_tf.tfidf",
+      "chat_url": "https://chat-tf-z5sqcvnuxa-uc.a.run.app",
+      "logs_dataset": "project-0787b5e3-aee9-467e-a11.eurecomgpt_logs",
+      "service_account": "chat-tf-runner@project-0787b5e3-aee9-467e-a11.iam.gserviceaccount.com",
+      "service_name": "chat-tf",
+      "sink_writer_identity": "serviceAccount:service-161110259588@gcp-sa-logging.iam.gserviceaccount.com"
+    },
+    "health": {
+      "status": 200,
+      "store": "firestore",
+      "instance": "00d5a34f"
+    }
+  },
+  "chat_url": "https://chat-tf-z5sqcvnuxa-uc.a.run.app",
+  "loadtest": {
+    "url": "https://chat-tf-z5sqcvnuxa-uc.a.run.app",
+    "service": "chat-tf",
+    "project": "project-0787b5e3-aee9-467e-a11",
+    "clients": 5,
+    "seconds": 300,
+    "window": {
+      "start": "2026-12-26T15:33:49.809972+00:00",
+      "end": "2026-12-26T15:39:29.849645+00:00"
+    },
+    "requests": 680,
+    "errors": 21,
+    "error_rate": 0.0309,
+    "throughput_rps": 2.0,
+    "latency_ms": {
+      "p50": 154.8,
+      "p95": 7794.1,
+      "p99": 58878.4,
+      "max": 65050.1
+    },
+    "by_endpoint": {
+      "health": {
+        "n": 312,
+        "p50_ms": 129.9,
+        "p99_ms": 5056.3
+      },
+      "history": {
+        "n": 315,
+        "p50_ms": 159.0,
+        "p99_ms": 5568.9
+      },
+      "chat": {
+        "n": 32,
+        "p50_ms": 37598.3,
+        "p99_ms": 65050.1
+      }
+    },
+    "max_instances": 3
+  },
+  "destroyed": {
+    "resources_remaining": 0,
+    "chat_url_status": 404
+  }
+}

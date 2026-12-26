@@ -31,6 +31,16 @@ resource "google_monitoring_alert_policy" "chat_5xx" {
       #   threshold_value = 0.1
       #   duration        = "60s"
       #   aggregations { alignment_period = "60s"  per_series_aligner = "ALIGN_RATE" }
+      # MY CODE START
+      filter = "resource.type = \"cloud_run_revision\" AND resource.labels.service_name = \"${var.service_name}\" AND metric.type = \"run.googleapis.com/request_count\" AND metric.labels.response_code_class = \"5xx\""
+      comparison = "COMPARISON_GT"
+      threshold_value = 0.1
+      duration = "60s"
+      aggregations {
+        alignment_period = "60s"
+        per_series_aligner = "ALIGN_RATE"
+      }
+      # MY CODE END
       trigger {
         count = 1
       }
@@ -63,6 +73,10 @@ resource "google_logging_project_sink" "requests_to_bq" {
   #       service account — the binding below grants it write access to the dataset.
   #   filter                 = "..."
   #   unique_writer_identity = true
+  # MY CODE START
+  filter = "resource.type = \"cloud_run_revision\" AND resource.labels.service_name = \"${var.service_name}\" AND log_name = \"projects/${var.project}/logs/run.googleapis.com%2Frequests\""
+  unique_writer_identity = true
+  # MY CODE END
 
   bigquery_options {
     use_partitioned_tables = true
